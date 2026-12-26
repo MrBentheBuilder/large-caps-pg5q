@@ -1,0 +1,571 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Large caps in PG(5,q) from conics and quadratic characters},pdfauthor={MrBentheBuilder}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\sq}{F^{\times 2}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Large caps in $\PG(5,q)$ from conics\\and quadratic characters}
+\author{MrBentheBuilder\\[3pt]\small Independent Researcher}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every odd prime power $q\ge 7$ there is a cap of size
+$(q+1)(q^2+5)$ in $\PG(5,q)$. For large $q$ the construction improves
+on the size $(q+1)(q^2+3)$ of Edel and Bierbrauer by at least
+$(\tfrac12-o(1))q\log_2 q$. The base is an elliptic quadric enlarged
+by points of a conic in a tangent plane. Prescribing a norm on each
+fiber reduces collinearity to simultaneous quadratic character conditions.
+A group of affine transformations gives an ordering in which each vertex
+has at least one fewer constraint than the degree bound. The proof for $q\ge263$
+uses no computation. Explicit labels certify the remaining fields.
+Five directions give a complete cap of $2{,}450$ points at $q=13$.
+An appendix gives a restriction on extending a separate orbit construction.
+\end{abstract}
+
+\section{The bounds}
+A cap is a set of points no three of which are collinear. Write $m_2(5,q)$
+for the largest cardinality of a cap in the projective space of one-dimensional
+subspaces of $\F_q^6$. Throughout, $q$ is an odd prime power.
+
+Edel and Bierbrauer \cite[authors' version, Theorem 14]{EB} constructed caps of size
+$(q+1)(q^2+3)$. Kroll and Vincenti \cite[Lemma 1, Corollary 2 and Proposition 10]{KV} obtained
+the same size for $q\ge7$ by placing ovals over an elliptic quadric and
+two conjugate points. The construction below uses their geometric
+principle. The changes are to place a variable number of additional points
+in one tangent plane and to select the ovals by solving local constraints.
+
+\begin{theorem}\label{thm:finite}
+For every odd prime power $q\ge7$,
+\[
+ m_2(5,q)\ \ge\ (q+1)(q^2+5).
+\]
+\end{theorem}
+\begin{theorem}\label{thm:large}
+Put $L=\log_2 q$. For $q\ge256$,
+\[
+ m_2(5,q)\ \ge\ (q+1)\left(q^2+3+
+             \left\lfloor L/2-\log_2 L\right\rfloor\right).
+\]
+\end{theorem}
+
+\noindent Theorem~\ref{thm:finite} gains $2(q+1)$ points over the 1999
+family. Theorem~\ref{thm:large} gives a larger gain when the floor exceeds two. The
+comparison in both theorems is with a family. Individual examples can
+be larger, as discussed in Section~\ref{sec:finite}.
+
+\section{From base secants to label constraints}
+Let $F=\F_q$, let $\nu\in F^\times$ be a nonsquare, and take
+$K=F(\eta)$ with $\eta^2=\nu$. Write $\bar z=z^q$ and identify
+$(x,y)$ with $z=x+\eta y$. Since $\bar\eta=-\eta$, the norm is
+\[
+ N(z)=z\bar z=x^2-\nu y^2=N(x,y).
+\]
+Its only zero is the origin. Each nonzero value has $q+1$ preimages,
+by cyclicity of $K^\times$ and the formula $N(z)=z^{q+1}$.
+
+For $T\subseteq F$ of size $k$, take the following representatives in
+$\PG(3,q)$:
+\[
+ P(x,y)=(1,x,y,N(x,y)),\qquad I=(0,0,0,1),\qquad
+ E_t=(0,1,t,t^2)
+\]
+for all $x,y\in F$ and $t\in T$. The $P(x,y)$ and $I$ form an elliptic
+quadric. Its tangent plane at $I$ is the plane at infinity. Let $B$ be
+the displayed set of $q^2+1+k$ representatives.
+
+\begin{lemma}\label{lem:base}
+Every collinear triple in $B$ has the form $P,P',E_t$, where
+$P=P(x,y)$ and
+\begin{equation}\label{eq:lambda}
+ P'=P+\lambda E_t,\qquad
+ \lambda=\frac{t^2-2(x-\nu ty)}{1-\nu t^2}\ne0 .
+\end{equation}
+For each $t$ the unordered pairs $\{P,P'\}$ form a matching with
+$q(q-1)/2$ edges.
+\end{lemma}
+\begin{proof}
+On the line through two different affine points the first two spatial
+coordinates have a nonzero direction $v$. The graph equation restricts
+to a quadratic with leading coefficient $N(v)\ne0$. This excludes a
+third affine point, and the direction excludes $I$. In the plane at infinity
+all the displayed points lie on the nonsingular conic $XZ=Y^2$ in the
+last three coordinates. Thus no three are collinear there.
+Substitution of $(x+\lambda,y+t\lambda)$ into the graph equation
+gives \eqref{eq:lambda} for the second intersection. The denominator
+is $N(1,t)\ne0$. The numerator vanishes at exactly $q$ vertices.
+The remaining $q^2-q$ vertices are paired by reversing each secant.
+An edge determines $t=(y'-y)/(x'-x)$ uniquely.
+\end{proof}
+
+Assign a label $a_U\in F^\times$ to each $U\in B$. In $F^4\oplus K$
+take the following projective points, using brackets for the span over $F$:
+\begin{equation}\label{eq:lift}
+ \mathcal C=\bigcup_{U\in B}\{[(U,z)]:N(z)=a_U\}.
+\end{equation}
+Projection recovers the base point, and fixing its representative fixes
+the scalar. Hence $|\mathcal C|=(q+1)(q^2+1+k)$.
+
+\begin{lemma}\label{lem:disc}
+The set $\mathcal C$ is a cap if and only if every edge of
+Lemma~\ref{lem:base} satisfies
+\begin{equation}\label{eq:disc}
+ D=(a+b-c)^2-4ab\in\sq,\qquad
+ a=a_P,\quad b=a_{P'},\quad c=\lambda^2 a_{E_t},
+\end{equation}
+where $\sq$ denotes the nonzero squares in $F$.
+\end{lemma}
+\begin{proof}
+Each fiber is a conic with no three points collinear, by the same
+anisotropic leading coefficient argument. A dependence of three distinct
+projective points has all three coefficients nonzero. Projecting excludes
+exactly two different base points, leaving only the triples of
+Lemma~\ref{lem:base}. For such a triple the projected relation is
+unique up to scale. A lifted triple therefore exists precisely when
+\[
+ N(z)=a,\qquad N(w)=b,\qquad N(w-z)=c
+\]
+are simultaneously soluble, since the third fiber coordinate must be
+$(w-z)/\lambda$.
+
+Fix any $z$ of norm $a$. Then $u=w/z$ must have norm $b/a$ and
+trace $(a+b-c)/a$. Its quadratic polynomial is
+\[
+ X^2-\frac{a+b-c}{a}X+\frac{b}{a},
+\]
+of discriminant $D/a^2$. An irreducible polynomial has conjugate
+roots in $K$, giving the prescribed trace and norm. A double root in
+$F$ works as well. Two different roots in $F$ cannot work, since
+Frobenius fixes each. Thus the triple is excluded exactly in the
+last case, proving \eqref{eq:disc}.
+\end{proof}
+
+\section{An ordering of the affine points}
+Let $G$ be the graph on $F^2$ obtained by taking all the matchings
+of Lemma~\ref{lem:base}. Its maximum degree is at most $k$. Fixing the
+labels at infinity leaves one constraint per edge. An ordering with
+few earlier neighbors therefore reduces the number of simultaneous
+conditions on a label.
+
+\begin{lemma}\label{lem:order}
+Suppose $\{0,1,2\}\subseteq T$ and $\nu$ generates $F^\times$.
+Then $G$ is connected and admits an ordering with at most $k-1$
+earlier neighbors at each vertex.
+\end{lemma}
+\begin{proof}
+Write $q=p^e$. Let $S_t$ exchange the two ends of each edge for $t$,
+fixing unmatched vertices. With $d_t=1+t\eta$, formula~\eqref{eq:lambda}
+gives
+\[
+ S_t(z)=z+d_t\frac{t^2-z\bar d_t-\bar z d_t}{d_t\bar d_t}
+       =\frac{t^2}{1-t\eta}-\frac{1+t\eta}{1-t\eta}\bar z .
+\]
+In particular $S_0(z)=-\bar z$. Write $R_t=S_t S_0$ with composition
+from right to left. Then $R_t(z)=\zeta_t z+\beta_t$, where
+\[
+ \zeta_t=\frac{1+t\eta}{1-t\eta},\qquad
+ \beta_t=\frac{t^2}{1-t\eta}.
+\]
+The linear parts of $R_1R_2$ and $R_2R_1$ agree. Composing the first
+with the inverse of the second gives a translation by
+\[
+ \delta=(\zeta_1-1)\beta_2-(\zeta_2-1)\beta_1
+        =\frac{4\eta}{(1-\eta)(1-2\eta)}\ne0 .
+\]
+This also holds in characteristic three. Conjugation by $R_1^j$
+yields translations by $\zeta_1^j\delta$. Now
+$\eta=(\zeta_1-1)/(\zeta_1+1)$, so $\F_p(\zeta_1)$ contains $\eta$
+and $\nu$. As $\nu$ generates $F^\times$, this field is $K$. The
+nonnegative powers of $\zeta_1$ span $K$ over $\F_p$. Composing
+translations thus gives every translation of $K$. The group is
+transitive, and each $S_t$ step either stays put or follows an edge.
+This proves connectivity.
+
+Root a spanning tree at zero, a fixed point of $S_0$ of degree at most
+$k-1$. Order the vertices by decreasing tree distance from zero.
+Each nonroot vertex has a later parent. The root already satisfies
+the required bound.
+\end{proof}
+
+The generator hypothesis is convenient. An arbitrary nonsquare need
+not give connectivity. For $q=27$, $\nu=-1$ is a nonsquare and
+$T=\F_3$ preserves the proper subset $\F_3^2$ under every $S_t$.
+
+\section{Choosing labels by character sums}
+Write $\chi$ for the quadratic character of $F$, with $\chi(0)=0$.
+The character sum estimate used below is the Weil bound in the
+following form \cite[Appendix A, (A.1)]{Conrad}. If $g\in F[X]$ is
+monic and is not a square, and $r$ is its number of distinct roots in
+a splitting field, then
+\[
+ \left|\sum_{x\in F}\chi(g(x))\right|\le(r-1)\sqrt q .
+\]
+A nonzero scalar multiple has the same absolute sum. Repeated roots
+are allowed. The monic qualification matters when testing whether a
+product is a square.
+
+\begin{lemma}\label{lem:count}
+For $1\le i\le d$ take $b_i,c_i\in F^\times$ and put
+\[
+ f_i(X)=(X-b_i-c_i)^2-4b_i c_i .
+\]
+If $1\le d\le m$ and
+\begin{equation}\label{eq:bound}
+ B_q(m):=q-m-(m-1)(2^m-1)\sqrt q-(m+1)2^m>0,
+\end{equation}
+then some $x\in F^\times$ has $f_i(x)\in\sq$ for all $i$.
+\end{lemma}
+\begin{proof}
+Consider the nonnegative weight $W(x)=\prod_i(1+\chi(f_i(x)))$.
+In the expansion of its sum over $F$, the empty term contributes $q$.
+Each singleton contributes $-1$. Indeed the number of solutions of
+$y^2=X^2-4b_i c_i$ is $q-1$, by factoring $(X-y)(X+y)$.
+
+For a subset of size $j\ge2$, the product polynomial is monic of degree
+$2j$. If it is a square its contribution is nonnegative. Otherwise its
+contribution is at least $-(2j-1)\sqrt q$. This argument allows repeated
+conditions and shared roots. Using the binomial theorem gives
+\[
+ \sum_{j=2}^d {d\choose j}(2j-1)
+ =d2^d-2^d+1-d=(d-1)(2^d-1).
+\]
+The point $0$ costs at most $2^d$ in weight. At each of at most $2d$
+roots of the factors one factor equals $1$, so the cost there is at most
+$2^{d-1}$ per root. After these deletions the remaining weight is at least
+$B_q(d)\ge B_q(m)>0$. A term of positive weight now gives the required
+nonzero squares.
+\end{proof}
+
+\begin{proposition}\label{prop:construction}
+Let $3\le k\le q$. If $B_q(k-1)>0$, there exists a cap of size
+$(q+1)(q^2+1+k)$ in $\PG(5,q)$.
+\end{proposition}
+\begin{proof}
+Choose a generator $\nu$ of $F^\times$ and any $k$-set $T$ containing
+$0,1,2$. A generator is a nonsquare since $q$ is odd. Give all points
+at infinity label $1$. Process the affine vertices in the order of
+Lemma~\ref{lem:order}. With new label $X$ and earlier neighbor label
+$b_i$, the condition on that edge is exactly
+\[
+ (X+b_i-c_i)^2-4Xb_i=(X-b_i-c_i)^2-4b_i c_i\in\sq ,
+ \qquad c_i=\lambda_i^2 .
+\]
+If there are no earlier neighbors choose any nonzero label.
+Otherwise Lemma~\ref{lem:count} applies with $m=k-1$. Each edge is
+checked when its later end is processed, so Lemma~\ref{lem:disc} gives
+the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:large}]
+For $L\ge8$ set $k=\lfloor L/2-\log_2 L+2\rfloor$ and $m=k-1$.
+The expression inside the floor is increasing and equals $3$ at $8$.
+Thus $3\le k\le L/2\le q$. Since $2^m\le 2\sqrt q/L$,
+\[
+ (m-1)(2^m-1)\sqrt q
+ \le (1-2\log_2 L/L)q .
+\]
+The other losses $m+(m+1)2^m$ total at most $L/2+\sqrt q$.
+As $L\le\sqrt q$ for $L\ge8$, the margin $2q\log_2 L/L$ is at
+least $6\sqrt q$. Proposition~\ref{prop:construction} applies.
+\end{proof}
+
+\section{The uniform bound and its certificates}\label{sec:finite}
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+For $k=4$, condition~\eqref{eq:bound} becomes
+$q-14\sqrt q-35>0$. At $q=263$ this follows from
+$228^2>196\cdot263$, and the left side increases thereafter.
+This proves the claim for all $q\ge263$.
+
+For the 61 odd prime powers $7\le q<263$ the supplement gives one
+label vector per field. Use the field encoding below. Take $\nu$ to be
+the first nonsquare in encoding order and take the four directions, in
+order, to be $(1,2,5,6)$ for $q=7$ and $(0,1,2,3)$ otherwise. The
+entries here are codes for field elements. These finite witnesses do
+not require Lemma~\ref{lem:order}.
+
+For each $t$, group the affine vertices by
+\[
+ (y-tx,\ N(x,y)-t^2x).
+\]
+Equal keys give exactly the lines parallel to $E_t$. On each two-element
+group take $\lambda=x'-x$ and test \eqref{eq:disc} with the stored
+labels. Each file gives $q^2+5$ nonzero labels, and each direction gives
+$q(q-1)/2$ pairs. Every test succeeds, a total of $2{,}365{,}768$
+pairs. This finite calculation is implemented in \texttt{certify.py}.
+Lemmas~\ref{lem:base} and \ref{lem:disc} now give the claim.
+\end{proof}
+
+\paragraph{Encoding.}
+For $q=p^e$ use base-$p$ digits as coefficients in ascending degree
+in $F=\F_p[X]/(g)$ when $e>1$. The monic moduli are
+\[
+\begin{array}{cl@{\qquad}cl@{\qquad}cl}
+q&g&q&g&q&g\\ \midrule
+9&X^2+1&25&X^2+2&27&X^3+2X+1\\
+49&X^2+1&81&X^4+X+2&121&X^2+1\\
+125&X^3+X+1&169&X^2+2&243&X^5+2X+1
+\end{array}
+\]
+The checker verifies bijectivity of every nonzero multiplication map.
+For prime fields use ordinary residues. The label of $P(x,y)$ is at
+zero-based index $qx+y$ using integer codes, followed after the affine
+part by $I$ and then the four $E_t$. Each label is one byte, except
+for $q=257$ where it is a little-endian two-byte integer.
+
+\paragraph{Independent check.}
+For each $t$ and one representative $\lambda$ of each pair
+$\{\lambda,-\lambda\}\subset F^\times$, loop over $y$ and solve
+\eqref{eq:lambda} for $x$. Tabulate
+$\{(N(u),N(u-1)):u\in K\}$. The test in \texttt{independent.py}
+excludes $(b/a,c/a)$ from this table for every edge. This uses neither
+the discriminant nor the line grouping. As a control it also changes
+one label per direction in memory to force a triple. All $244$ changes
+are detected.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$q$ & Edel and Bierbrauer & Four directions & Base pairs checked\\
+\midrule
+7  & 416 & 432 & 84\\
+9  & 840 & 860 & 144\\
+11 & 1,488 & 1,512 & 220\\
+13 & 2,408 & 2,436 & 312\\
+17 & 5,256 & 5,292 & 544\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Bai's orbit constructions \cite{Bai} give $202$, $476$ and $920$ points at
+$q=5,7,9$, respectively. The $1{,}563$-point example at $q=11$
+\cite{Data} also exceeds the corresponding entry of the third column.
+Neither theorem asserts completeness or optimality.
+
+\paragraph{A complete example at order thirteen.}
+With a fifth direction, a separate search gives a complete cap of
+$2{,}450$ points in $\PG(5,13)$. Appendix~\ref{app:examples} gives
+the data and the exhaustive check.
+
+\paragraph{Linear codes.}
+With $n=|\mathcal C|$, the columns of \eqref{eq:lift} give a parity-check
+matrix of a linear $[n,n-6,4]_q$ code. Indeed differences within one
+fiber span $K$ over $F$ since that fiber is noncollinear. The projected
+columns span $F^4$, as seen from $I,P(0,0),P(1,0),P(0,1)$.
+Every three columns are independent and four in a single fiber are
+dependent. Equivalently, all $q^6$ linear combinations of the six rows
+give an orthogonal array of strength three, with every ordered triple
+occurring $q^3$ times in each choice of three columns.
+
+\appendix
+\section{A restriction on extending the motivating example}
+This appendix is independent of the two theorems. It addresses a
+different way to search for large caps, motivated by the unipotent
+orbit constructions of Bai \cite{Bai}. On each of two consecutive
+coordinate triples act independently by
+\[
+ U_s(X,b,c)=(X+sb+s^2c/2,b+sc,c),\qquad s\in F .
+\]
+Write the coordinates as $(X,b,c,Y,e,f)$. When $cf\ne0$, scale to
+$c=1$. The full orbits are
+\[
+ B(r,A,C)=\left\{\left(A+\frac{b^2}{2},b,1,
+ C+\frac{e^2}{2r},e,r\right): b,e\in F\right\},\quad r\ne0 .
+\]
+Each has $q^2$ points. Call $r$ its slope.
+
+\paragraph{The example over $\F_{11}$.}
+Apply the invertible coordinate change
+\[
+ (a,b,c,d,e,f)\longmapsto
+ (a-9c+f,b,c,(d-6c+2f)/4,e/2,f)
+\]
+to the points in \cite{Data}. The orbit list, verified by set equality
+in \texttt{original.py}, consists of the following.
+\begin{itemize}
+\item The ten blocks $B(2u^2,u,u)$, $u\in\F_{11}^\times$, and
+$B(1,8,10)$, $B(1,10,8)$.
+\item The points $(A+b^2/2,b,1,C,0,0)$ for $b\in\F_{11}$ and\\
+$(A,C)\in\{(0,1),(0,3),(6,4),(4,5),(6,9)\}$.
+\item The points $(A,0,0,C+e^2/2,e,1)$ for $e\in\F_{11}$ and\\
+$(A,C)\in\{(1,9),(10,9),(5,2),(9,4),(4,6)\}$.
+\item The fixed point $(1,0,0,3,0,0)$.
+\end{itemize}
+This accounts for $12\cdot11^2+10\cdot11+1=1{,}563$ points.
+The following result limits the possibility of retaining the ten-block
+pattern and adjoining exceptional full blocks in larger fields.
+
+\begin{proposition}\label{prop:limit}
+Let $q\ge17$ and $n\in F^\times$ be a nonsquare. A cap invariant under
+both full groups and containing the core
+$\bigcup_{u\ne0}B(nu^2,u,u)$ has at most $q^3+q^2+2q+2$ points.
+\end{proposition}
+
+\paragraph{Test for a triple.}
+For three blocks with pairwise distinct slopes write
+$\lambda=(r_2-r_3,r_3-r_1,r_1-r_2)$ and
+$H=\lambda_1\lambda_2\lambda_3$. A triple with one point from each
+block exists exactly when both quantities
+\begin{equation}\label{eq:twotests}
+ 2H\sum_i\lambda_i A_i,\qquad
+ 2H r_1r_2r_3\sum_i\lambda_i C_i
+\end{equation}
+are squares, \emph{including zero}. Indeed the $c,f$ coordinates force
+the indicated dependence coefficients up to a scalar. Under
+$\sum_i\lambda_i b_i=0$, elimination gives
+\[
+ \sum_i\lambda_i b_i^2=-\frac{\lambda_1\lambda_2}{\lambda_3}
+ (b_1-b_2)^2.
+\]
+The difference is arbitrary, giving the first test after multiplying
+by a square. For the second use weights $\lambda_i r_i$ and variables
+$e_i/r_i$. The two choices are independent.
+
+For clarity, the core alone is a cap. At distinct slopes the two
+expressions have nonsquare ratio, since the points $(nu^2,u)$
+lie on a parabola and the weighted sums cannot vanish. Exactly two
+slopes would force a zero dependence coefficient. At one slope,
+each individual block is a cap by its two parabola equations.
+For a triple involving both blocks there, the elimination giving
+\eqref{eq:twotests} works for any three nonzero dependence coefficients
+of sum zero, since all $r_i$ agree. The two weighted constant sums
+are equal and nonzero, and the ratio in \eqref{eq:twotests} is again
+a nonsquare, $r^3$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:limit}]
+Suppose that there is a further full block $B(r,A,C)$. Set $h=r/n$.
+For $u,v\ne0$ with $u^2,v^2,h$ distinct use slopes $(nu^2,nv^2,r)$.
+The first weighted sum is $n(u-v)((u+v)A-uv-h)$. Removing nonzero
+square factors in \eqref{eq:twotests} leaves $P_A(v)$ and $rP_C(v)$,
+where
+\[
+ P_a(v)=2(h-u^2)(v^2-h)(u+v)((u+v)a-uv-h).
+\]
+
+Set $m=(uv+h)/(u+v)$. Then
+\[
+ m^2-h=\frac{(u^2-h)(v^2-h)}{(u+v)^2},\qquad
+ P_a(v)=2(u+v)^4(m^2-h)(m-a).
+\]
+Conversely, every $m$ with $m^2\ne h$ arises. Take $v=(h-um)/(m-u)$
+and exclude $u=0,m$, $u^2=h$, $um=h$ and $u^2-2mu+h=0$.
+These exclude at most seven choices. Then $v\ne0,\pm u$ and
+$v^2-h=(m^2-h)(u^2-h)/(m-u)^2\ne0$.
+
+Write $J_a(m)=2(m^2-h)(m-a)$. It suffices to find $m^2\ne h$
+for which $J_A(m)$ and $rJ_C(m)$ are both squares or zero. If
+$A=C$ and $r$ is a nonsquare, take $m=A$. Indeed $A^2=h$ would
+put the proposed block in the core.
+
+Consider the remaining cases. Let $Z=\{m:m^2=h\}$, so that
+$|Z|=1+\chi(h)=1-\chi(r)$ since $r=nh$. The absolute character
+sum of each cubic is at most $2\sqrt q$ by the Weil bound, even
+when a root is repeated, since the degree is odd. The roots in $Z$
+contribute zero to each single sum. For $A\ne C$ the mixed sum is
+\[
+ \chi(r)\sum_{m\notin Z}\chi((m-A)(m-C))
+ \ \ge\ -\chi(r)-|Z|=-1 .
+\]
+Here the unrestricted quadratic sum is $-1$ by completing the square.
+For $A=C$ and $r$ a square the mixed sum is nonnegative. Consequently
+\[
+ \sum_{m\notin Z}(1+\chi(J_A(m)))(1+\chi(rJ_C(m)))
+ \ \ge\ q-4\sqrt q-3 .
+\]
+This is positive for $q\ge23$, so a forbidden triple exists.
+
+For $q=17,19$ take $n=3,2$, respectively. All nonsquares are
+equivalent under $(Y,e,f)\mapsto(Y,se,s^2f)$, which multiplies
+slopes by $s^2$. For every $h\ne0$ and $A,C$ except $A=C$ with
+$A^2=h$, count $m$ with $m^2\ne h$ for which both cubics belong
+to $\{x^2:x\in F\}$. The minimum is one for each field, over
+$4{,}608$ and $6{,}480$ candidates respectively, as computed in
+\texttt{cubics.py}. As a separate check, \texttt{obstruction.py}
+excludes all $2{,}123{,}440$ candidates for $17\le q<79$ by affine
+combinations of pairs of core points with distinct slopes.
+
+Finally $c=0$ forces $b=0$, since otherwise the first group orbit
+contains an affine line. Similarly $f=0$ forces $e=0$. For $c=1,f=0$
+each orbit has $q$ points and meets $b=0$ once. These representatives
+form an arc in a projective plane, of size at most $q+1$. Indeed
+counting lines through an arc point gives at most $q+2$. Equality would
+leave no tangent, so lines through an exterior point would partition
+an odd number of points into pairs. The case $c=0,f=1$ is symmetric,
+and $c=f=b=e=0$ contributes at most two points on a line. The total
+is at most $(q-1)q^2+2q(q+1)+2$, as claimed.
+\end{proof}
+
+\clearpage
+\section{Two explicit examples}\label{app:examples}
+\paragraph{Four directions at order seven.}
+For $q=7$ use $\nu=3$, $a_I=1$ and direction labels $(3,5,5,3)$
+in the order $(1,2,5,6)$. The following matrix gives $a_{P(x,y)}$
+with row $x$ and column $y$, starting at zero.
+\[
+\begin{pmatrix}
+2&2&2&1&1&2&2\\
+4&6&2&4&4&2&6\\
+3&2&4&2&2&4&2\\
+3&4&2&2&2&2&4\\
+1&1&3&4&4&3&1\\
+1&2&5&3&3&5&2\\
+3&4&3&3&3&3&4
+\end{pmatrix}
+\]
+For instance $t=1$ sends $(0,0)$ to $(3,3)$ by \eqref{eq:lambda}.
+Here $a=b=2$, $c=3^2\cdot3=6$ in $\F_7$, so $D=2$ is a nonzero
+square. All $84$ tests use only the squares $1,2,4$.
+
+\paragraph{Five directions at order thirteen.}
+Take $\nu=2$, $T=(0,1,2,3,4)$ and label $1$ at all six points at
+infinity. Backtracking with propagation of the allowed label pairs on
+each edge gives the $175$ labels in \texttt{five13.bin}, in the order
+of Section~\ref{sec:finite}. This gives $175\cdot14=2{,}450$ distinct
+points. The program \texttt{check13.py} reconstructs the coordinate
+set and, for each of the $3{,}000{,}025$ unordered pairs $P,Q$, tests
+the other twelve points $[P+tQ]$, $t\in\F_{13}^\times$. None belongs
+to the set. Including the endpoints, these lines cover all $402{,}234$
+projective points. Every outside point therefore creates a collinear
+triple on insertion, proving completeness.
+
+\section*{Data and methods}
+The accompanying supplement contains all label vectors, the construction
+and verification programs, the orbit data and the finite check for
+Proposition~\ref{prop:limit}. The two main theorems use no assumption
+about the origin or completeness of the example in the appendix.
+
+\paragraph{Use of AI.}
+OpenAI Codex and its agents contributed to developing the construction
+and proofs, writing the software, checking the computations, searching
+the literature and drafting the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Bai}
+X. Bai, \emph{New large caps in $\PG(4,q)$ and $\PG(5,q)$},
+Zenodo, version 2 (December 2026).
+\doi{10.5281/zenodo.25230375}.
+\bibitem{Conrad}
+K. Conrad, \emph{Quadratic residue patterns modulo a prime},
+\href{https://kconrad.math.uconn.edu/blurbs/ugradnumthy/QuadraticResiduePatterns.pdf}{expository notes}, Appendix A.
+\bibitem{EB}
+Y. Edel and J. Bierbrauer, \emph{Recursive constructions for large caps},
+Bull. Belg. Math. Soc. Simon Stevin \textbf{6} (1999), 249--258.
+\doi{10.36045/bbms/1103141034}.
+\href{https://www.yvesedel.de/Papers/RCap.pdf}{Authors' version}.
+\bibitem{KV}
+H.-J. Kroll and R. Vincenti, \emph{A new construction of caps},
+Discrete Math. \textbf{310} (2010), 3155--3161.
+\doi{10.1016/j.disc.2009.06.026}.
+\bibitem{Data}
+MrBentheBuilder, \emph{A $1{,}563$-point cap in $\PG(5,11)$},
+coordinate data and verification program (2026).
+\href{https://github.com/MrBentheBuilder/cap-pg5-11-1563/tree/d7abb36c4da009d88370a643980868ca4990adaa}{GitHub, revision \texttt{d7abb36}}.
+\end{thebibliography}
+\end{document}

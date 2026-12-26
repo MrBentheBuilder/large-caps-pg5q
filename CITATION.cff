@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the version DOI."
+title: "Large caps in PG(5,q) from conics and quadratic characters"
+authors:
+  - family-names: "MrBentheBuilder"
+    affiliation: "Independent Researcher"
+version: "1.0.0"
+date-released: 2026-12-26
+doi: "10.5281/zenodo.25667243"
+repository-code: "https://github.com/MrBentheBuilder/large-caps-pg5q"
+url: "https://doi.org/10.5281/zenodo.25667243"
